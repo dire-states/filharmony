@@ -1,0 +1,17 @@
+# The daemons are their own repos (clone-all.sh).
+/common/
+/wdpost/
+/winpost/
+/sealer/
+/nisealer/
+/mcp/
+/web/
+
+# Shared runtime data: proof params, parent cache, tokens.
+/run/
+
+# Local notes and tool settings.
+CLAUDE.md
+PLAN.md
+.claude/
+.mcp.json
