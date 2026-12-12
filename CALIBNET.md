@@ -122,7 +122,7 @@ alias fh="$PWD/common/bin/fhctl -config $PWD/common/run/ctl.toml"
 fh status
 ```
 
-`fh status` must show the node reachable and healthy on `calibrationnet`, version 29, and for the sealer `task_binaries_present`, `proof_params_present` and the `task_env` names. "No miner actor configured" and "winpost: block production is off" are expected at this point. Stop a daemon with SIGINT (`pkill -INT -f '^bin/filharmony-sealer '`).
+`fh status` must show the node reachable and healthy on `calibrationnet`, version 29, and for the sealer `task_binaries_present`, `seal_proof` 8 and the `task_env` names. `proof_params_present` only says that some params are there, not that they are the 32 GiB ones: the bench in step 4 is what proved those. "No miner actor configured" and "winpost: block production is off" are expected at this point. Stop a daemon with SIGINT (`pkill -INT -f '^bin/filharmony-sealer '`).
 
 ## 7. On chain
 
