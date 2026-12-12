@@ -75,6 +75,8 @@ openssl rand -hex 32 > run/tokens/wdpost && chmod 600 run/tokens/wdpost
 
 Start with `common/README.md` for the architecture and the control protocol, then `sealer/README.md` for the life of a sector. `KNOWN-ISSUES.md` lists what is known to be missing or rough.
 
+`CALIBNET.md` is a step-by-step runbook for a fresh machine: GPU build, a 32 GiB sector sealed and proven on the calibration network.
+
 ## License
 
 Dual-licensed under MIT or Apache-2.0, at your option.

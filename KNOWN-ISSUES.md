@@ -11,6 +11,15 @@ filharmony and filosophy are experimental. They were written for one private tes
 - **Initial pledge** for a sector is asked from the node with the whole sector counted as verified (FIP-0118). If that is wrong it over-sends collateral, up to `max_pledge_fil`.
 - **A message whose nonce another message took** is detected by the text of the Lotus error ("NOT a valid replacement message"). Another Lotus version may word it differently; the message then stays `pending` until looked at by hand.
 
+## GPU and large sectors
+
+- **GPU proving is new and has only been run on a small card with 512 MiB sectors.** The fm-* binaries are CPU builds unless made with `make FEATURES=cuda`. The CUDA kernels are compiled for compute capability 7.5, 8.0 and 8.6; an older card needs `EC_GPU_CUDA_NVCC_ARGS` at build time (filosophy's README).
+- **A GPU build falls back to the CPU without failing** when it can't use the card (no kernel for it, out of memory, held by another process). The proof is still valid, only slow. The job record then carries `gpu_fallback` with the library's warning, taken from the job's log; nothing stops or alerts. The reply's `gpu` field names the build, not what ran.
+- **The daemons don't arbitrate the GPU.** The proofs library does, with lock files in the temp directory: a PoSt takes the GPU from a running sealing proof, which finishes on the CPU. That only works if all daemons of a host see the same `TMPDIR`. Two sealing steps never overlap (one heavy step at a time per sealer), but several sealers on one host are not coordinated.
+- **No disk or memory check before a step.** A 32 GiB sector needs about 600 GB while it seals and PC1 about 64 GB of RAM plus the 56 GiB parent cache; a step that runs out fails hours in. `filosophy/scripts/check-host.sh` checks a machine once, by hand.
+- **One storage path per sealer.** Layers, trees and the sealed replica share `data_dir`; there is no separate scratch and long-term storage.
+- **Fees are set once.** A message is priced by the node when it is sent and never re-priced. If the base fee rises above it, it stays `pending`; the way out is by hand (`lotus mpool replace`), not by sending the step again.
+
 ## Security
 
 - **The control protocol is plain HTTP** with a bearer token. Keep it on loopback or a unix socket. To another host it needs https in front, or `allow_lan_http` on a network you trust with the token.
