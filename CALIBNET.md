@@ -67,6 +67,7 @@ cd ../filosophy
 export FIL_PROOFS_PARAMETER_CACHE=$PWD/../filharmony/run/params
 export FIL_PROOFS_PARENT_CACHE=$PWD/../filharmony/run/parents
 export FIL_PROOFS_USE_GPU_COLUMN_BUILDER=1 FIL_PROOFS_USE_GPU_TREE_BUILDER=1
+export FIL_PROOFS_USE_MULTICORE_SDR=1    # PC1 on several cores; without it single-threaded, 7-9 h instead of about 3
 BENCH_DIR=$PWD/../filharmony/run/bench scripts/bench-seal.sh 8 2>&1 | tee bench-8.txt
 ```
 
@@ -105,7 +106,7 @@ cp web/conf/web.example.toml         web/run/web.toml                 # optional
 
 In all of them: `network = "calibrationnet"`, `api_url` of your node (plain http to another host needs `allow_lan_http = true` and a network you trust with the token), and the front ends' `token_file` pointing at `node-read`. Then:
 
-- **sealer:** `seal_proof = 8`, `finality_epochs = 900`, `max_sectors = 1`, `data_dir = "<root>/filharmony/run/data/miner"`, and the `[tasks]` block at the end uncommented.
+- **sealer:** `seal_proof = 8`, `finality_epochs = 900`, `max_sectors = 1`, `data_dir = "<root>/filharmony/run/data/miner"`, and the `[tasks]` block at the end uncommented. Keep `FIL_PROOFS_USE_MULTICORE_SDR = "1"` in its `env` line: the bench in step 4 ran with it, and without it PC1 takes 7-9 hours instead of about 3.
 - **wdpost and winpost:** `sectors_dirs = ["<root>/filharmony/run/data/miner/sectors"]`, the `[tasks]` block uncommented; winpost also `propagation_delay = "10s"` and `enabled_at_start = false`.
 - Leave `[miner] actor` empty for now. Do not set `follow_sync_state`.
 - Leave `TMPDIR` alone, or give every daemon the same one: the proofs library keeps its GPU lock files there, and a PoSt takes the GPU from a sealing proof only if both look in the same place.
