@@ -2,7 +2,7 @@
 
 > **Experimental.** Built for a private test network. Not audited. It can lose funds and sectors, and nothing about its interfaces is stable. Do not use it on mainnet.
 
-A standalone Filecoin storage miner made of independent daemons, written against a private test network (`dragonfly`: Lotus 1.39.1, network version 29, 512 MiB sectors). It talks to a Lotus full node over JSON-RPC and does everything else itself: sealing, Window PoSt, block production. Each daemon lives in its own repo; this repo only ties them together.
+A standalone Filecoin storage miner made of independent daemons, written against a private test network (`dragonfly`: Lotus 1.39.1, network version 29, 512 MiB sectors). It also works on calibnet: it has sealed 32 GiB sectors there and proves them with Window PoSt (block production is not yet tested there). It talks to a Lotus full node over JSON-RPC and does everything else itself: sealing, Window PoSt, block production. Each daemon lives in its own repo; this repo only ties them together.
 
 ```
 wdpost (Window PoSt) ─┐
@@ -75,7 +75,7 @@ openssl rand -hex 32 > run/tokens/wdpost && chmod 600 run/tokens/wdpost
 
 Start with `common/README.md` for the architecture and the control protocol, then `sealer/README.md` for the life of a sector. `KNOWN-ISSUES.md` lists what is known to be missing or rough.
 
-`CALIBNET.md` is a step-by-step runbook for a fresh machine: GPU build, a 32 GiB sector sealed and proven on the calibration network.
+`CALIBNET.md` is a step-by-step runbook for a fresh machine: GPU build, a 32 GiB sector sealed and proven on the calibration network. It has been followed end to end (December 2026).
 
 ## License
 

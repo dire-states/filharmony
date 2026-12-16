@@ -1,10 +1,10 @@
 # Known issues
 
-filharmony and filosophy are experimental. They were written for one private test network (Lotus 1.39.1, network version 29, 512 MiB sectors, a handful of sectors) and have run nowhere else. This file lists what is known to be unverified, missing or rough. It is not complete.
+filharmony and filosophy are experimental. They were written for one private test network (Lotus 1.39.1, network version 29, 512 MiB sectors, a handful of sectors). Since December 2026 they also run on calibnet, sealing 32 GiB sectors and proving them with Window PoSt (`CALIBNET.md`). This file lists what is known to be unverified, missing or rough. It is not complete.
 
 ## Never exercised on a real chain
 
-- **Mainnet, calibnet, 32/64 GiB sectors.** Nothing here has run on them. Timing constants, proof sizes, gas and memory use at those sizes are untested.
+- **Mainnet, 64 GiB sectors, block production on calibnet.** Nothing here has run on mainnet or with 64 GiB sectors. On calibnet, sealing and Window PoSt of 32 GiB sectors work; winpost has not produced blocks there yet.
 - **Window PoSt with several partitions.** A deadline with more than three partitions is proven in batches of three, one proof and one message per batch. This is tested against a fake node only; the live miner has never had more than one partition in a deadline. In particular, one `fm-wpost` call over the sectors of several partitions is assumed to give the proof the chain expects for that batch.
 - **The partition limit and the recovery cutoff** were checked against go-state-types and the Go specs-actors (v8), not against the current Rust builtin-actors.
 - **The parent-grinding guard** in winpost follows Lotus's slash filter by miner address (is a block of ours in the parent tipset), not by block CID.
